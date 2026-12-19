@@ -1,0 +1,17 @@
+PIYASH VAI — RAILWAY DEPLOYMENT
+
+1) Push every project file (including app.py, requirements.txt, Procfile, railway.json, templates/, assets/) to GitHub.
+2) Railway -> New Project -> Deploy from GitHub Repo.
+3) In Variables, set ADMIN_PASSWORD to a strong unique password. Do not use the default PIYASH.
+4) Add a Railway Volume and mount it at /data.
+5) Add variable DATA_DIR=/data.
+6) Deploy. Railway injects PORT automatically; the app binds to 0.0.0.0:$PORT (8080 is only the local fallback).
+7) Generate a public domain under Networking.
+8) Verify https://YOUR-DOMAIN/api/ping returns JSON with pong=true.
+
+IMPORTANT LIMITS / CHECKS
+- JSON data and teams are stored under DATA_DIR. Without a mounted Volume, data can be lost during redeploy/restart.
+- User session tokens are currently held in process memory; a process restart logs users out. Keep one app replica unless session storage is upgraded.
+- This package passed Python syntax compilation and ZIP integrity checks. A live Railway deployment, dependency installation, login flow, and external game API/bot operation have NOT been verified here.
+- Railway must be able to install the packages in requirements.txt. If build logs show a package/version resolution error, fix that exact dependency before runtime testing.
+- Set a strong ADMIN_PASSWORD before exposing the public domain.
